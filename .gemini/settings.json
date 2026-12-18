@@ -1,0 +1,53 @@
+{
+  "context": {
+    "fileName": "GEMINI.md"
+  },
+  "hooks": {
+    "AfterAgent": [
+      {
+        "hooks": [
+          {
+            "command": "reifu hook verify",
+            "type": "command"
+          }
+        ]
+      }
+    ]
+  },
+  "tools": {
+    "allowed": [
+      "run_shell_command(uv --version)",
+      "run_shell_command(uv init --package --no-workspace --author-from none .)",
+      "run_shell_command(uv sync --project .*)",
+      "run_shell_command(uv lock --project .*)",
+      "run_shell_command(uv add --project . --no-sync *)",
+      "run_shell_command(uv remove --project . --no-sync *)",
+      "run_shell_command(reifu version)",
+      "run_shell_command(reifu status*)",
+      "run_shell_command(reifu link --check)",
+      "run_shell_command(reifu hook verify)",
+      "run_shell_command(uv run --project . --no-env-file --locked --isolated --no-default-groups --group dev ruff *)",
+      "run_shell_command(uv run --project . --no-env-file --locked --isolated --no-default-groups --group dev pytest*)",
+      "run_shell_command(uv run --project . --no-env-file --locked --isolated --no-default-groups --group dev toranomaki --help)"
+    ],
+    "exclude": [
+      "run_shell_command(reifu codex trust*)",
+      "run_shell_command(reifu trust*)",
+      "run_shell_command(reifu limits clear*)",
+      "run_shell_command(reifu gate approve*)",
+      "run_shell_command(reifu preset apply*)",
+      "run_shell_command(reifu update*)",
+      "run_shell_command(git push *)",
+      "run_shell_command(git push*)",
+      "run_shell_command(git reset --hard*)",
+      "run_shell_command(git clean*)",
+      "run_shell_command(git checkout -- *)",
+      "run_shell_command(git branch -D*)",
+      "run_shell_command(rm -rf *)",
+      "run_shell_command(Remove-Item*-Recurse*)",
+      "run_shell_command(rd /s*)",
+      "run_shell_command(rmdir /s*)",
+      "run_shell_command(del /s*)"
+    ]
+  }
+}

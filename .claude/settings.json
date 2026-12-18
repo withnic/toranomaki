@@ -1,0 +1,89 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "command": "reifu hook verify",
+            "type": "command"
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(uv --version)",
+      "Bash(uv init --package --no-workspace --author-from none .)",
+      "Bash(uv sync --project .*)",
+      "Bash(uv lock --project .*)",
+      "Bash(uv add --project . --no-sync *)",
+      "Bash(uv remove --project . --no-sync *)",
+      "Bash(reifu version)",
+      "Bash(reifu status*)",
+      "Bash(reifu link --check)",
+      "Bash(reifu hook verify)",
+      "Bash(uv run --project . --no-env-file --locked --isolated --no-default-groups --group dev ruff *)",
+      "Bash(uv run --project . --no-env-file --locked --isolated --no-default-groups --group dev pytest*)",
+      "Bash(uv run --project . --no-env-file --locked --isolated --no-default-groups --group dev toranomaki --help)"
+    ],
+    "deny": [
+      "Bash(reifu codex trust*)",
+      "Bash(reifu trust*)",
+      "Bash(reifu limits clear*)",
+      "Bash(reifu gate approve*)",
+      "Bash(reifu preset apply*)",
+      "Bash(reifu update*)",
+      "Bash(git push *)",
+      "Bash(git push*)",
+      "Bash(git reset --hard*)",
+      "Bash(git clean*)",
+      "Bash(git checkout -- *)",
+      "Bash(git branch -D*)",
+      "Bash(rm -rf *)",
+      "Bash(Remove-Item*-Recurse*)",
+      "Bash(rd /s*)",
+      "Bash(rmdir /s*)",
+      "Bash(del /s*)",
+      "Read(/.env)",
+      "Read(/.env.*)",
+      "Read(/credentials.json)",
+      "Read(/token.json)",
+      "Read(/**/.env)",
+      "Read(/**/.env.*)",
+      "Read(/**/credentials.json)",
+      "Read(/**/token.json)",
+      "Read(.env)",
+      "Read(credentials.json)",
+      "Read(token.json)",
+      "Edit(/.env)",
+      "Edit(/.env.*)",
+      "Edit(/credentials.json)",
+      "Edit(/token.json)",
+      "Edit(/**/.env)",
+      "Edit(/**/.env.*)",
+      "Edit(/**/credentials.json)",
+      "Edit(/**/token.json)",
+      "Edit(.env)",
+      "Edit(credentials.json)",
+      "Edit(token.json)",
+      "Edit(.claude/settings.json)",
+      "Edit(.codex/config.toml)",
+      "Edit(.gemini/settings.json)",
+      "Read(.claude/settings.local.json)",
+      "Edit(.claude/settings.local.json)",
+      "Read(.gemini/settings.local.json)",
+      "Edit(.gemini/settings.local.json)",
+      "Read(~/.ssh/**)",
+      "Edit(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Edit(~/.aws/**)",
+      "Read(~/.gnupg/**)",
+      "Edit(~/.gnupg/**)",
+      "Edit(~/AppData/Local/reifu/**)",
+      "Edit(C:/Windows/**)",
+      "Edit(C:/Program Files/**)",
+      "Edit(C:/Program Files (x86)/**)"
+    ]
+  }
+}
